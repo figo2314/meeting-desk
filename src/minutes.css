@@ -1,0 +1,42 @@
+.reportDialog.large{width:min(765px,94vw)}
+.reportDialog .body{padding-bottom:20px}
+.reportTop,.reportStats,.reportTop>span,.reportStats>span,.reportSection h3,.pendingReports>strong{display:flex;align-items:center;gap:7px}
+.reportTop,.reportStats{flex-wrap:wrap;gap:10px 20px;color:var(--muted);font-size:13px}
+.reportTop{margin-bottom:18px;justify-content:space-between}
+.reportTop>span,.reportSection h3,.pendingReports>strong{color:var(--green)}
+.reportStats{margin-top:10px}
+.reportTotals{margin:14px 0 0;background:var(--teal-2);color:var(--teal-12);padding:10px 14px;border-radius:9px;font-size:13px;font-weight:550}
+.reportSection{display:grid;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.reportSection h3{font-size:18px}
+.reportSection .rowBetween{flex-wrap:wrap;gap:8px}
+.reportSection .rowBetween .actions{margin-top:0}
+.reportSection:last-of-type{margin-bottom:13px}
+.reportField label>span,.reportOriginal,.reportLine strong{font-size:13px;color:var(--muted);font-weight:550}
+.reportField label>span{display:block;margin-bottom:5px}
+.reportField textarea{display:block;line-height:1.5;field-sizing:content;min-height:44px;max-height:290px;resize:vertical}
+.reportField .reportHeading{font-weight:600;font-size:15px}
+.reportField.untranslated textarea{background:var(--amber-2);border-color:var(--amber-7)}
+.reportField.untranslated small{color:var(--amber-11)}
+.reportOriginal>div{font-weight:400;padding:9px 14px;line-height:1.6;background:var(--weak)}
+.reportOriginal summary{color:var(--green);padding:5px 0}
+.reportDialog .foot small{margin-right:auto;color:var(--amber-11)}
+.reportLine{margin-top:15px}
+.reportLine strong{color:var(--green)}
+.reportLine p{margin-top:3px}
+.pendingReports{padding:6px 6px 11px;display:grid;gap:6px;border-bottom:1px solid var(--line)}
+.pendingReports>strong{font-size:13px;padding:5px 8px 1px}
+.pendingReports button{background:var(--teal-2);color:var(--green);padding:11px}
+.pendingReports button:hover{background:var(--teal-3)}
+@media (max-width:800px){
+  .pendingReports{display:flex;align-items:center;flex:none;padding:0;border:none}
+  .pendingReports>strong{max-width:100px}
+  .pendingReports button{max-width:218px}
+  .reportDialog .foot{padding:12px 14px;gap:8px}
+  .reportDialog .foot small{width:100%}
+}
+@media(max-width:465px){
+  .reportDialog .foot>.btn{font-size:12px;padding-inline:8px;gap:4px;min-height:40px}
+  .reportDialog .foot>.btn svg{display:none}
+  .reportDialog .body{padding:14px}
+  .reportTotals{font-size:12px;padding:10px}
+}

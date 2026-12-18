@@ -1,0 +1,84 @@
+.liveStrip,.liveOwner,.itemNav,.stepControls,.focusHead,.focusMeta,.focusMeta>span,.polishTools,.polishSettings,.polishTools small,.quickNotes{display:flex;align-items:center}
+.liveStrip{margin-top:18px;gap:18px;padding:10px 16px;background:var(--teal-3);border:1px solid var(--teal-6);border-radius:12px;color:var(--teal-12)}
+.liveOwner{gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;max-width:44%}
+.liveOwner svg{color:var(--green)}
+.liveTopic{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.liveStrip .btn{min-height:34px;font-size:13px;flex:none}
+.itemNav{padding:20px 0;gap:12px;position:sticky;top:0;z-index:2;background:var(--weak);flex-wrap:wrap}
+.stepControls{gap:12px;margin-right:auto}
+.stepControls span{font-size:13px;min-width:52px;text-align:center;font-weight:550}
+.focusHead{border-bottom:1px solid var(--line);justify-content:space-between;gap:20px;align-items:flex-start;padding:26px 30px}
+.focusHead h1{font-size:1.9rem;letter-spacing:-.03em;line-height:1.32}
+.focusHead h1 span{color:var(--green);margin-right:4px}
+.focusHead .actions{flex:none}
+.focusHead .btn{min-height:42px;padding-inline:18px}
+.focusMeta{gap:15px;flex-wrap:wrap;color:var(--muted);margin-top:12px;font-size:13px}
+.focusMeta>span{gap:5px}
+.focusBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,43%);align-items:start}
+.focusProgress{padding:26px 30px 34px;font-size:1.22rem;line-height:1.66}
+.focusProgress .rowBetween{flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.focusProgress h2{color:var(--green);font-size:16px}
+.focusProgress time,.focusProgress small{font-size:13px;color:var(--muted)}
+.focusProgress small{display:block;margin-top:10px}
+.focusProgress .next{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.focusProgress .next strong{font-size:15px;color:var(--green)}
+.focusActivity{border-left:1px solid var(--line);align-self:stretch;min-width:0}
+.focusActivity .detailTabs{gap:18px;flex-wrap:nowrap;white-space:nowrap}
+.focusActivity .event .multiline{font-size:15px;line-height:1.6}
+.focusActivity .timeline{overflow-y:auto;max-height:max(320px,calc(100dvh - 420px));scrollbar-color:var(--slate-7) transparent}
+.quickNotes{gap:14px;flex-wrap:wrap}
+.quickNotes .hint{flex:1 1 200px}
+.aiBox>.rowBetween{flex-wrap:wrap}
+.polisher{min-width:0;margin-top:-10px;display:grid;gap:5px}
+.polishTools{gap:6px 10px;flex-wrap:wrap;color:var(--iris-11)}
+.polishTools .btn.link{min-height:32px;font-size:13px;color:inherit}
+.polishTools small,.polishSettings{gap:5px}
+.polishTools small svg{animation:polishSpin 1.4s linear infinite}
+.polishSettings{margin-right:auto}
+.polishSettings span{font-size:13px;font-weight:550}
+.suggestion{background:var(--iris-2);border:1px solid var(--iris-5);border-radius:10px;padding:12px;display:grid;gap:8px;overflow-wrap:anywhere}
+.suggestion strong{color:var(--iris-11);font-size:13px}
+.suggestion .btn.primary{min-height:34px}
+.suggestion .actions small{margin-left:auto}
+@keyframes polishSpin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.polishTools small svg{animation:none}}
+@media(max-width:900px){
+ .focusHead,.focusBody{display:block}
+ .focusHead .actions{margin-top:16px}
+ .focusActivity{border-left:none;border-top:1px solid var(--line)}
+ .focusActivity .timeline{max-height:none}
+ .focusProgress,.focusHead{padding:20px}
+ .focusHead h1{font-size:1.6rem}
+ .focusProgress{font-size:1.1rem}
+ .pageTitle .actions{flex-wrap:wrap}
+}
+@media(max-width:660px){
+ .liveStrip{flex-wrap:wrap;justify-content:space-between;gap:5px;padding:9px 12px}
+ .liveTopic{order:3;flex:1 0 100%;font-size:13px}
+ .liveOwner{max-width:60%}
+ .liveStrip .btn,.itemNav .btn{padding-inline:10px;min-height:37px;gap:4px;font-size:13px}
+ .itemNav{padding:12px 0;gap:8px;justify-content:space-between}
+ .stepControls{margin:0;gap:8px}
+ .stepControls span{min-width:38px}
+ .itemNav small{display:none}
+ .focusHead,.focusProgress{padding:17px}
+ .focusHead h1{font-size:1.45rem}
+ .focusHead .btn{flex:1}
+ .focusMeta{gap:9px 12px}
+ .focusProgress .rowBetween{margin-bottom:10px}
+ .focusActivity .detailTabs{padding-inline:15px;gap:14px;font-size:13px}
+ .focusActivity .detailTabs button{gap:4px}
+ .itemNav>.btn:first-child{gap:5px}
+ .itemNav>.btn:first-child svg{width:18px;height:18px}
+ .itemNav>.btn:last-child:not(:first-child){width:100%}
+ .polishTools{gap:6px}
+ .polishTools .btn.link{min-height:36px}
+ .pageTitle .actions>.btn{font-size:13px;max-width:100%;white-space:normal}
+}
+@media(max-width:350px){.itemNav>.btn:first-child{font-size:0;gap:0}}
+@media(max-width:385px){
+ .stepControls .btn{padding-inline:7px}
+ .stepControls{gap:5px}
+ .focusActivity .detailTabs{gap:9px}
+}
+@media print{.liveStrip,.itemNav,.polisher{display:none}.focusActivity .timeline{max-height:none;overflow:visible}}

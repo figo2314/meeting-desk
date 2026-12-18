@@ -1,0 +1,80 @@
+/* The final state is also the no-motion and print state. */
+:root{--settle:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.25,1.4,.38,1)}
+.changingNumber{display:inline-block;font:inherit;font-variant-numeric:tabular-nums}
+.progressRing{stroke:var(--slate-5);stroke-width:3;stroke-linecap:round}
+.progressRing circle+circle,.progressRing path{stroke:var(--teal-10)}
+.stepIndex{position:relative}
+.agendaTrack{position:absolute;inset:auto 0 -5px;height:3px;background:var(--slate-5);border-radius:4px;overflow:hidden}
+.agendaTrack i,.reviewMeter>div{display:block;height:100%;transform-origin:left;background:var(--teal-9);border-radius:inherit}
+.travelBadge{position:fixed;pointer-events:none;z-index:10;white-space:nowrap;padding:3px 7px;min-width:26px;border-radius:20px;background:var(--green);color:white;text-align:center;font:normal 600 13px/20px system-ui;box-shadow:0 4px 14px #06474028}
+.draftLabel[data-state=saved],.polisher[data-state=used] .polishTools,.btn.copied{color:var(--green)}
+.suggestion mark{color:inherit;background:var(--iris-4);border-radius:3px;box-decoration-break:clone}
+.agendaEntry[aria-current=step]{position:relative}
+@media print{.agendaTrack,.travelBadge{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .btn,.iconBtn,.priorityBar button,.issueRow .chevron,.teams label,input,textarea,select{
+    transition:scale .2s var(--spring),translate .2s var(--settle),color .16s,background-color .16s,border-color .16s,box-shadow .16s
+  }
+  :is(.btn,.iconBtn,.priorityBar button):not(:disabled):active{scale:.965;transition-duration:70ms}
+  .issueRow:hover .chevron{translate:3px 0}
+  .stepControls button:not(:disabled):hover svg{translate:2px 0}
+  .stepControls button:first-child:not(:disabled):hover svg{translate:-2px 0}
+  .stepControls button svg{transition:translate .23s var(--spring)}
+  .agendaTrack i,.reviewMeter>div{transition:transform .32s var(--settle)}
+  .progressRing circle+circle{transition:stroke-dashoffset .42s var(--settle);animation:fillRing .5s var(--settle)}
+  .progressRing path,.copied svg path,.toast.visible svg path,.reason.newReply .lucide-check path{animation:checkIn .32s var(--settle) both;stroke-dasharray:36}
+
+  /* A single moving background or underline, never a moving hit target. */
+  [data-slide]{isolation:isolate}
+  :is(.segments,.authModes,.meetingList) button[data-slide]{
+    position:relative;background:transparent;box-shadow:none;transition:color .14s
+  }
+  :is(.segments,.authModes,.meetingList) [data-slide]::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--teal-3)
+  }
+  .authModes [data-slide]::before{background:white;box-shadow:0 1px 4px #00132917}
+  .agendaEntry[data-slide]::before{content:"";position:absolute;inset:0 auto 0 0;background:var(--teal-9);width:3px;border-radius:4px}
+  .agendaEntry[data-slide]{box-shadow:none}
+  [data-slide]::before,[data-slide]::after{transform-origin:left center;animation:slideMarker .3s var(--settle)}
+  @media(min-width:901px){.meetingList button[data-slide]:first-child{position:sticky}}
+
+  .liveStrip,.minutesReview,.confirm,.syncError{animation:surfaceIn .25s var(--settle)}
+  .authEntry h1,.deskTitle h2,.meetingColumns .panelHeading>div:first-child,
+  .agendaEntry .reason.newReply,.imageNavigation>div,.draftLabel[data-state=saved] svg{animation:resolveText .22s var(--settle)}
+  .authEntry .error,.dialogContent .error{animation:correct .26s ease-out}
+  .authEntry form .field:nth-child(2),.event:nth-child(2),.reportSection:nth-of-type(2),.minutes:nth-of-type(2){--lag:28ms}
+  .authEntry form .field:nth-child(3),.event:nth-child(3),.reportSection:nth-of-type(3),.minutes:nth-of-type(3){--lag:56ms}
+  .authEntry form .field>span,.event:nth-child(-n+3),.reportSection:nth-of-type(-n+3),.minutes:nth-of-type(-n+3),
+  .reviewRecord:nth-of-type(-n+3),.suggestion .actions{animation:riseIn .21s var(--settle) var(--lag,0ms) backwards}
+  .timeline{animation:none}
+  .itemDesk[data-live] .timeline .event{animation:none}
+  .itemDesk[data-live] .agendaTrack i{transition-duration:.17s}
+  dialog[open]{animation:surfaceIn .23s var(--settle)}
+  dialog[open]::backdrop{animation:veil .2s ease-out}
+  .toast{transition:opacity .14s,transform .26s var(--settle),border-radius .28s var(--settle);transform:translate(-50%,12px) scale(.94);border-radius:30px}
+  .toast.visible{border-radius:11px;transform:translate(-50%,0) scale(1)}
+  .suggestion,.proposal,.polisher[data-state=used] .polishTools,.btn.copied{animation:morphIn .28s var(--settle)}
+  .suggestion mark{animation:revisionIn .38s var(--settle)}
+  .suggestion .actions{--lag:55ms}
+  .polisher[data-state=working] .polishSettings svg{animation:spark .9s ease-in-out infinite alternate}
+  .imageFrame img.decoded,.draftPhotos img.decoded{animation:develop .35s ease-out}
+  .draftPhotos>span,.reportLine:nth-child(-n+3){animation:riseIn .23s var(--settle)}
+  .includeReply:has(:checked){background:var(--teal-3);border-radius:7px;transition:background-color .18s}
+  details[open]>:not(summary){animation:riseIn .18s var(--settle)}
+  @supports (interpolate-size:allow-keywords){
+    details::details-content{interpolate-size:allow-keywords;overflow:clip;block-size:0;transition:block-size .23s var(--settle),content-visibility .23s allow-discrete}
+    details[open]::details-content{block-size:auto}
+  }
+}
+@keyframes slideMarker{from{transform:var(--slide)}to{transform:none}}
+@keyframes riseIn{from{opacity:.3;translate:0 6px}}
+@keyframes resolveText{from{opacity:.55;filter:blur(2px);translate:0 3px}}
+@keyframes surfaceIn{from{opacity:.45;transform:translateY(9px) scale(.982)}}
+@keyframes veil{from{background-color:transparent}}
+@keyframes correct{25%{translate:-4px}60%{translate:3px}85%{translate:-1px}}
+@keyframes morphIn{from{border-radius:22px;translate:0 4px;background-color:var(--teal-4)}}
+@keyframes revisionIn{from{color:var(--iris-11);background:var(--iris-6)}}
+@keyframes develop{from{filter:grayscale(1);opacity:.65}}
+@keyframes checkIn{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+@keyframes fillRing{from{stroke-dashoffset:1}}
+@keyframes spark{to{scale:1.15;opacity:.6}}

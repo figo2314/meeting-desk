@@ -1,0 +1,30 @@
+{
+  "name": "meeting-desk",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./ && node scripts/inline.mjs",
+    "build:shared": "vite build --base=./ --mode shared && node scripts/inline.mjs --shared",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test test/*.test.js",
+    "start": "python server/run.py"
+  },
+  "dependencies": {
+    "@radix-ui/colors": "^3.0.0",
+    "fflate": "0.8.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  },
+  "license": "MIT",
+  "description": "A bilingual meeting tracker with an offline edition and a self-hosted shared workspace.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/figo2314/meeting-desk.git"
+  }
+}

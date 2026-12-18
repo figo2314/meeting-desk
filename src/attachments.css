@@ -1,0 +1,76 @@
+/* Reserve real space for the actions so they never cover the date picker or previews. */
+@media(min-height:400px){
+ .composeDialog[open],.composeDialog .dialogContent:not([hidden]),.composeDialog form{display:flex;flex-direction:column;min-height:0}
+ .composeDialog[open]{overflow:hidden}
+ .composeDialog .modalHead,.composeDialog .foot,.composeDialog .syncError{position:static;flex:none}
+ .composeDialog .body{overflow:auto;overscroll-behavior:contain;scroll-padding:12px}
+}
+@media(max-height:800px) and (min-width:561px){
+ .composeDialog .body{padding-block:14px;gap:11px}
+ .composeDialog .foot,.composeDialog .modalHead{padding-block:11px}
+}
+.dateField>label{font-size:var(--sm);font-weight:600}
+.dateInput{position:relative}
+.dateInput input:not([type=file]){padding-right:37px}
+.dateInput input[aria-invalid=true]{border-color:var(--red-8)}
+.dateInput .iconBtn{position:absolute;top:50%;right:4px;transform:translateY(-50%);color:var(--muted)}
+.dateInput .iconBtn svg{width:16px}
+dialog.dateDialog{width:min(344px,94vw);border-radius:16px}
+.dateDialog .modalHead{padding:11px 18px}
+.dateDialog h2,.imageDialog h2{font-size:16px;letter-spacing:-.01em}
+.dateSheet{padding:10px 18px 16px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:6px 0 10px;text-align:center}
+.days span{color:var(--muted);font-size:12px;line-height:32px}
+.days button{min-height:35px;font-weight:450}
+.days button:hover,.dateInput button:hover{background:var(--teal-3);color:var(--green)}
+.days button[aria-current=date]{box-shadow:inset 0 0 0 1px var(--teal-8)}
+.days button[aria-pressed=true]{background:var(--green);color:white}
+.photoPicker{padding:9px 12px;border-radius:10px;display:grid;gap:10px;background:var(--weak);border:1px dashed var(--slate-7)}
+.photoPicker.over{background:var(--teal-3);border-color:var(--teal-9)}
+.photoTools,.photoStrip,.draftPhotos,.imageNavigation{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.photoTools{justify-content:space-between;gap:3px 12px}
+.photoTools .btn{font-size:13px}
+.photoTools .hint{font-size:12px}
+.draftPhotos>span{display:block;position:relative}
+.draftPhotos img,.photoStrip button{display:block;border-radius:8px;object-fit:cover;height:66px;width:76px;border:1px solid var(--border)}
+.draftPhotos .iconBtn{position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#15272dcc;color:white}
+.draftPhotos .iconBtn svg{width:15px}
+.photoStrip{margin:10px 0 4px}
+.photoStrip button{overflow:hidden;width:88px;height:68px;background:white}
+.imageFrame{display:grid;place-items:center;height:100%;width:100%;color:var(--muted)}
+.imageFrame img{width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}
+.issueRow{position:relative}
+.issueLauncher{display:block;text-align:left;font:inherit;line-height:1.4}
+.issueLauncher:after{position:absolute;inset:0;content:""}
+.issueLauncher:focus-visible{outline:none}
+.issueLauncher:focus-visible:after{outline:3px solid var(--teal-8);outline-offset:-3px}
+.issueRow:has(.issueLauncher[aria-expanded=true]){background:var(--teal-2)}
+.issueText .rowMeta{flex-wrap:wrap;row-gap:5px}
+.photoBadge{display:inline-flex;gap:5px;position:relative;z-index:1;background:white;color:var(--green);border:1px solid var(--border);font-size:12px;line-height:1;overflow:hidden;padding-right:7px}
+.photoBadge .imageFrame{width:38px;height:30px;overflow:hidden;background:var(--weak)}
+.photoBadge:hover,.photoStrip button:hover{border-color:var(--teal-9);box-shadow:0 0 0 2px var(--teal-3)}
+.imageDialog::backdrop{background:#061216bc}
+dialog.imageDialog{width:min(1100px,95vw);border-radius:15px;max-height:94dvh}
+.imageDialog .modalHead{padding:12px 19px}
+.imageDialog h2{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.imageStage{height:min(68dvh,820px);min-height:150px;overflow:auto;display:grid;place-items:center;background:#131d21}
+.imageStage .imageFrame{color:#b6cbce;min-height:0;min-width:0;grid-template:100% / 100%}
+.imageFrame{grid-template:100% / 100%}
+.imageStage img{object-fit:contain}
+.imageStage.zoom{display:block}
+.imageStage.zoom .imageFrame{height:200%;width:200%}
+.imageNavigation{gap:6px;padding:12px 18px;font-size:13px}
+.imageNavigation>div{margin-right:auto;overflow-wrap:anywhere;min-width:0}
+.imageNavigation small{display:block}
+.imageNavigation>span{min-width:44px;text-align:center}
+.spinner{animation:spinPhoto 1.2s linear infinite}
+@keyframes spinPhoto{to{transform:rotate(360deg)}}
+@media(max-width:540px){
+ .imageNavigation{padding:9px 14px;justify-content:center}
+ .imageNavigation>div{width:100%;text-align:center}
+ .imageStage{height:58dvh}
+ .draftPhotos img,.photoStrip button{width:58px;height:54px}
+ .draftPhotos,.photoStrip{gap:7px}
+ .photoTools{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}

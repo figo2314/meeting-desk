@@ -1,0 +1,53 @@
+.entry{width:min(440px,calc(100% - 36px));margin:clamp(32px,14vh,154px) auto}
+.entryTop,.localNotice{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.entryTop .brand{display:flex;align-items:center}
+.entry .panel{margin:24px 0 16px;padding:clamp(22px,5vw,34px);gap:18px}
+.entry p{line-height:1.65;color:var(--muted)}
+.entry .error{color:var(--red-11)}
+.entry .btn{min-height:44px}
+.entry .localLink{display:flex;margin:auto;color:var(--muted);padding:8px;font-size:13px}
+.entry .localLink:hover,.localNotice button:hover{color:var(--green)}
+.cloud,.count{padding:5px 9px;border-radius:7px;font-size:13px;color:var(--green);background:var(--teal-3);gap:5px}
+.count{font-size:12px;padding:0 5px;border-radius:5px;background:var(--amber-3);color:var(--amber-11)}
+.localNotice{background:var(--amber-3);color:var(--amber-12);margin:14px 0;padding:10px 14px;border-radius:10px}
+.localNotice button{text-decoration:underline}
+.syncError{z-index:3;background:white;position:sticky;top:65px;padding:5px 16px}
+.review{margin-top:10px;gap:8px 14px}
+.event .review .btn,.minutes .review .btn{min-height:30px}
+.minutes .rowBetween + .issueLink{margin-top:6px}
+@media(max-width:1050px){.tools{gap:6px}}
+@media(max-width:520px){.cloud{font-size:12px;padding:5px 6px}.cloud svg,.tools:has(.cloud) .language svg{display:none}.tools:has(.cloud){gap:2px}.tools:has(.cloud) .language{padding:3px}.nav .brand{font-size:17px}.count{display:inline-flex}nav button:has(.count) svg{display:none}}
+@media(max-width:350px){.tools .cloud{font-size:0;gap:0}.tools .cloud svg{display:block}}
+@media print{.localNotice,.review button{display:none}}
+.authEntry{width:min(462px,calc(100% - 36px));margin:clamp(26px,8vh,90px) auto 38px}
+.authEntry h1{font-size:25px}
+.authModes,.teams>div{display:flex;gap:4px}
+.authModes{background:var(--slate-3);border-radius:10px;padding:4px}
+.authModes button{flex:1;line-height:1.3;padding:9px 4px;color:var(--muted);font-size:13px}
+.authModes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #00132917;color:var(--green)}
+.authModes button:hover{color:var(--ink)}
+.authEntry input:not([type=radio]),.accessPanel input:not([type=radio]){min-height:42px}
+.teams{margin:0;border:0;padding:0;min-width:0}
+.teams legend{padding:0;font-size:var(--sm);font-weight:600;margin:0 0 6px}
+.teams>div{gap:8px;flex-wrap:wrap}
+.teams label{display:flex;flex:1;gap:8px;align-items:center;border:1px solid var(--border);padding:10px 12px;border-radius:9px;min-width:max-content;cursor:pointer;font-weight:550;font-size:13px}
+.teams label:has(:checked){color:var(--green);border-color:var(--teal-8);background:var(--teal-2)}
+.teams input[type=radio]{width:16px;height:16px;min-height:0;margin:0;padding:0;accent-color:var(--green)}
+.passHint{margin-top:-10px}
+.guestAccess{display:grid;gap:12px;min-width:0}
+.guestDivider{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.guestDivider:before,.guestDivider:after{content:"";flex:1;height:1px;background:var(--line)}
+.guestControls{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.guestControls .btn{min-height:42px;color:var(--green);border-color:var(--teal-7);background:var(--teal-2);white-space:nowrap}
+@media(max-width:380px){.guestControls{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:800px){.authEntry{margin-block:24px}.authEntry .panel{margin:16px 0 8px;gap:14px;padding-block:20px}.authEntry form.stack{gap:12px}}
+.manageAccess{padding:5px;color:var(--green);font-size:13px}
+.accessLine{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:13px}
+.accessLine small{display:block;margin-top:3px}
+.accessLine .btn{flex:none;min-height:35px;padding:6px}
+.accessPanel .context input{font-family:Consolas,monospace;font-size:15px}
+.signedName{color:var(--muted);font-size:13px}
+.signedName strong{color:var(--green)}
+@media(max-width:1080px){.manageAccess span{display:none}.manageAccess{padding-inline:4px}}
+@media(max-width:520px){.authEntry .panel{padding:20px}.teams label{padding:9px 8px;font-size:12px}.authModes button{font-size:12px}.authEntry input{font-size:16px}.teams>div{gap:5px}}
+@media(max-width:390px){.tools:has(.manageAccess) .cloud{font-size:0;gap:0}.tools:has(.manageAccess) .cloud svg{display:block}}

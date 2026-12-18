@@ -1,0 +1,169 @@
+dialog{position:fixed;border:0;padding:0;inset:0;border-radius:20px;box-shadow:0 18px 76px #0b24272e;width:min(530px,94vw);max-width:94vw;max-height:90dvh;overflow:auto;color:var(--ink);overscroll-behavior:contain}
+dialog[open],.groupPanel,.meetingList{animation:fade .2s ease-out}
+dialog::backdrop{background:rgba(16,26,34,.38);backdrop-filter:blur(2px)}
+body:has(dialog[open]){overflow:hidden}
+dialog.large{width:min(680px,94vw)}
+.modalHead,.foot,.panelHeading{padding:16px 24px;background:white;flex-wrap:wrap}
+.modalHead,.foot{position:sticky;z-index:2}
+.modalHead,.panelHeading{border-bottom:1px solid var(--line);top:0}
+.modalHead h2{flex:1}
+.body{padding:22px 24px}
+.stack,.formGrid,.meetingMeta,.confirm{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.formGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.meetingMeta{grid-template-columns:minmax(0,1fr) 170px}
+.field{display:grid;gap:6px;align-content:start;min-width:0}
+.field>span,.formTitle{font-size:var(--sm);font-weight:600}
+.wide,.formGrid .error{grid-column:1/-1}
+.foot{justify-content:flex-end;gap:10px;border-top:1px solid var(--line);bottom:0}
+.formTitle{margin-bottom:8px}
+.formTitle+.hint,textarea+.hint{margin-top:7px}
+.aiBox,.draft{padding:15px;border:1px solid var(--border);border-radius:13px}
+.draft .rowBetween{margin-bottom:-7px}
+.aiBox{display:grid;gap:10px;background:var(--iris-2);border-color:var(--iris-5)}
+.aiBox strong,.aiBox .link{color:var(--iris-11)}
+.aiBox>.btn{justify-self:start}
+summary{cursor:pointer;font-weight:550}
+details>p{padding:12px 0}
+.confirm{padding:25px}
+.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:white;padding:11px 20px;box-shadow:0 6px 24px #00123422;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out;opacity:0;border-radius:11px;gap:10px}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+.info,.error{padding:10px 12px;border-radius:8px;background:var(--teal-3);color:var(--green);font-size:var(--body)}
+.error{background:var(--red-3);color:var(--red-11)}
+.narrow{max-width:920px;margin:auto}
+.narrow .info,.narrow .error,.content>.error{margin-block:12px}
+.groupPanel+.groupPanel{margin-top:20px}
+.meetingColumns{grid-template-columns:300px minmax(0,1fr)}
+.meetingList{padding:9px;display:grid;gap:4px;max-height:calc(100dvh - 195px);position:sticky;top:20px;overflow-y:auto;scrollbar-width:thin}
+.meetingList button:first-child{position:sticky;top:-9px;background:white;box-shadow:0 1px 0 var(--line)}
+.meetingList button{padding:14px;text-align:left;justify-content:flex-start;gap:12px}
+.meetingList button:hover{background:var(--weak)}
+.meetingList button[aria-pressed=true]{background:var(--teal-3);color:var(--green)}
+.meetingList button span{overflow-wrap:anywhere}
+.meetingList small{display:block;font-weight:400;margin-top:4px}
+.panelHeading>div:first-child{min-width:0}
+.panelHeading time{display:block;margin-top:4px}
+.replyLine,.minutes{padding:20px 24px;border-bottom:1px solid var(--line)}
+.replyLine:last-child,.minutes:last-child{border-bottom:0}
+.replyLine{display:flex;align-items:flex-start;gap:12px}
+.replyBody{flex:1;min-width:0}
+.replyBody time{white-space:nowrap}
+.replyBody p,.minutes p{margin-top:9px}
+.minutes .actions{font-size:var(--sm);margin-top:10px;color:var(--muted)}
+.issueLink{color:var(--green);text-align:left;overflow-wrap:anywhere;font-weight:620}
+.issueLink:hover{text-decoration:underline}
+.issueLink:disabled{opacity:1}
+.replyBody .issueLink{margin-top:4px;font-size:var(--sm)}
+.nextLine strong{color:var(--green);margin-right:6px}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (max-width:1160px){
+ .shell{width:calc(100% - 52px)}
+ .issueGrid{padding-inline:16px;column-gap:13px;grid-template-columns:37px minmax(0,1fr) minmax(0,1.55fr) 181px 102px 16px}
+ .listControls{padding-inline:16px}
+ .segments,.filters{gap:6px}
+ .segments button{padding-inline:10px}
+ .filters select{padding-left:11px}
+ .filters .picker>svg:first-child{display:none}
+ .nav{gap:29px}
+ nav{gap:19px}
+ .pageHeading{gap:12px}
+}
+@media (max-width:960px){
+ .shell{width:calc(100% - 38px)}
+ .meetingColumns{grid-template-columns:minmax(0,1fr)}
+ .nav{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}
+ nav{order:3;width:100%;height:50px;gap:30px}
+ .pageTitle{padding:23px 0 18px}
+ .progressGroup{display:none}
+ .meetingList{display:flex;gap:5px;overflow:auto;align-items:stretch;position:static;max-height:none}
+ .meetingList button{flex:none;max-width:230px;padding:8px}
+ .meetingList button:first-child{position:static;box-shadow:none}
+ .meetingList small{margin-top:0}
+ .formGrid input,select,textarea,input{font-size:16px}
+ .filters select{font-size:var(--body)}
+ .listControls{flex-direction:column;align-items:stretch;gap:12px;padding-block:14px}
+ .listControls .filters{max-width:none}
+ .filters .picker>svg:first-child{display:block}
+ .filters select{padding-left:35px}
+ .issueGrid{grid-template-columns:33px minmax(0,1fr) minmax(0,1.38fr) 174px 97px;column-gap:12px}
+ .issueGrid .chevron{display:none}
+ .datePair time{font-size:var(--sm)}
+ .datePair{column-gap:10px}
+}
+@media screen and (max-width:780px){
+ .listHead{display:none}
+ .issueRow{grid-template-columns:auto 1fr auto;gap:9px 12px;grid-template-areas:"number . badge" "item item item" "text text text" "date date date";padding:16px 19px;border-top:1px solid var(--line);border-bottom:0}
+ .issueNo{grid-area:number;color:var(--green)}
+ .datePair{grid-area:date;justify-self:start;gap:3px 16px}
+ .issueText{grid-area:item;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+ .issueText strong{font-size:15px}
+ .rowMeta{margin:0}
+ .summaryText{grid-area:text;color:var(--muted);margin-top:-3px}
+ .issueRow>.status{grid-area:badge}
+}
+@media (max-width:610px){
+ .shell{width:calc(100% - 28px)}
+ .nav{padding-top:12px}
+ .tools{gap:5px}
+ .local{padding:6px}
+ .local svg{display:none}
+ .local{max-width:115px}
+ .brand{font-size:18px;gap:7px}
+ .brand span{width:30px;height:30px;border-radius:9px}
+ .brand svg{width:19px}
+ .language{gap:4px}
+ .tools .iconBtn{width:28px}
+ nav{height:49px;justify-content:space-around;gap:8px}
+ nav button{padding-inline:6px}
+ .pageTitle{flex-wrap:wrap;gap:14px;padding:20px 0 15px}
+ .pageTitle .actions{width:100%}
+ .pageTitle .actions button{flex:1;white-space:nowrap}
+ .listControls{gap:13px;padding:15px 14px}
+ .segments{justify-content:space-between;gap:2px}
+ .segments button{gap:6px;padding:7px 10px}
+ .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .searchbox{grid-column:1/-1}
+ .issueRow{padding:15px;column-gap:8px}
+ .detailTop,.timeline,.detailTabs,.detailFooter{padding-inline:16px}
+ .detailTabs{gap:16px}
+ .detailTabs button{gap:5px}
+ .formGrid,.meetingMeta{grid-template-columns:minmax(0,1fr)}
+ .modalHead,.foot,.body,.minutes,.panelHeading,.replyLine{padding:15px}
+ .panelHeading{align-items:flex-start}
+ .panelHeading>.actions{gap:6px}
+ .btn{padding-inline:11px}
+ .actions>.btn{max-width:100%}
+ .foot{gap:5px}
+ .detailFooter .btn{padding-inline:10px}
+ .browse{gap:0}
+ .toast{white-space:nowrap}
+}
+@media(max-width:420px){
+ .local{font-size:0;gap:0}.local svg{display:block}
+ .detailFooter{padding:10px}
+ .detailFooter .btn{gap:5px;padding-inline:8px}
+ .detailFooter .browse span{display:none}
+ .filters select{padding-left:11px}
+ .filters .picker>svg:first-child{display:none}
+}
+@media(max-width:380px){
+ .btn{font-size:var(--sm)}
+ .detailTabs span{display:none}
+ .detailTabs{gap:14px}
+ .status{padding:4px 7px}
+ .segments button{padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ body,:root{background:white;font-size:12px}
+ .shell{width:100%}
+ header,.tools,.btn,.iconBtn,.meetingList,.detailFooter,.listControls,.pageTitle>.actions,.toast,.progressGroup,.chevron{display:none!important}
+ .panel{box-shadow:none;overflow:visible}
+ .meetingColumns{display:block}
+ .issueRow,.minutes,.replyLine,.event{break-inside:avoid}
+ .issueGrid{grid-template-columns:35px minmax(0,1fr) minmax(0,1.55fr) 156px 90px;gap:10px;padding-inline:0}
+ .datePair,.datePair time,.status{font-size:11px}
+ .datePair{column-gap:6px}
+ .listHead{display:grid}
+ .issueRow{padding-block:10px}
+ .register{border:0;border-radius:0}
+}
